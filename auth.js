@@ -1,0 +1,8 @@
+
+// Very simple local auth for demo. Passwords stored in plain text in localStorage
+function readUsers(){ try{ return JSON.parse(localStorage.getItem('ly_users_v2')||'[]'); }catch(e){return [];} }
+function saveUsers(u){ localStorage.setItem('ly_users_v2', JSON.stringify(u)); }
+function signup(username,password){ if(!username||!password){ alert('Please fill username and password'); return; } const users=readUsers(); if(users.find(x=>x.username===username)){ alert('Username exists'); return; } users.push({username,password}); saveUsers(users); localStorage.setItem('ly_current_user_v2', username); alert('Signed up and logged in'); window.location.href='index.html'; }
+function signin(username,password){ const users=readUsers(); const found=users.find(x=>x.username===username && x.password===password); if(!found){ alert('Invalid credentials'); return; } localStorage.setItem('ly_current_user_v2', username); alert('Signed in'); window.location.href='index.html'; }
+function signout(){ localStorage.removeItem('ly_current_user_v2'); alert('Signed out'); window.location.href='index.html'; }
+document.addEventListener('DOMContentLoaded', ()=>{ const su=document.getElementById('signupForm'); if(su){ su.addEventListener('submit', e=>{ e.preventDefault(); signup(document.getElementById('su_username').value.trim(), document.getElementById('su_password').value.trim()); }); } const si=document.getElementById('signinForm'); if(si){ si.addEventListener('submit', e=>{ e.preventDefault(); signin(document.getElementById('si_username').value.trim(), document.getElementById('si_password').value.trim()); }); } const lo=document.getElementById('logoutBtn'); if(lo){ lo.addEventListener('click', ()=>{ signout(); }); } });

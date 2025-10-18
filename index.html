@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Local Youth</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial}</style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+  <header class="bg-blue-600 text-white shadow">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+      <h1 class="text-xl font-semibold">Local Youth</h1>
+      <nav class="space-x-4">
+        <a class="hover:underline" href="index.html">Home</a>
+        <a class="hover:underline" href="profile_listings.html">Profiles</a>
+        <a class="hover:underline" href="create_edit_profile.html">Create</a>
+        <a id="authLink" class="hover:underline" href="auth.html">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-8">
+    <section class="bg-white rounded-lg shadow p-6 mb-6">
+      <h2 class="text-2xl font-bold mb-2">Connecting local talent with opportunity</h2>
+      <p class="text-gray-600 mb-4">Discover and showcase local youth talent. Create a profile, add descriptions, and connect with opportunities.</p>
+      <div class="flex gap-3">
+        <a href="create_edit_profile.html" class="inline-block bg-blue-600 text-white px-4 py-2 rounded">Create Profile</a>
+        <a href="profile_listings.html" class="inline-block border border-blue-600 text-blue-600 px-4 py-2 rounded">Browse Profiles</a>
+      </div>
+    </section>
+
+    <section>
+      <h3 class="text-xl font-semibold mb-4">Featured Profiles</h3>
+      <div id="featuredGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <div class="mt-4">
+        <a href="profile_listings.html" class="text-blue-600 hover:underline">View all profiles →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t mt-12 py-6">
+    <div class="max-w-5xl mx-auto px-4 text-gray-600 text-sm">© <span id="year"></span> Local Youth</div>
+  </footer>
+
+  <script src="scripts/app.js"></script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

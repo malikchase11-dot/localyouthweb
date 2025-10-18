@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Create / Edit Profile — Local Youth</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+  <header class="bg-blue-600 text-white shadow">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+      <h1 class="text-xl font-semibold">Local Youth</h1>
+      <nav class="space-x-4">
+        <a class="hover:underline" href="index.html">Home</a>
+        <a class="hover:underline" href="profile_listings.html">Profiles</a>
+        <a class="hover:underline" href="create_edit_profile.html">Create</a>
+        <a id="authLink4" class="hover:underline" href="auth.html">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-8">
+    <h2 id="formTitle" class="text-2xl font-bold mb-4">Create Profile</h2>
+    <form id="profileForm" class="space-y-4 bg-white p-6 rounded shadow">
+      <input type="hidden" id="profileId" />
+      <div>
+        <label class="block font-semibold">Name <input id="name" required class="mt-1 block w-full rounded border-gray-200" /></label>
+      </div>
+      <div><label class="block font-semibold">Role <input id="role" class="mt-1 block w-full rounded border-gray-200" /></label></div>
+      <div><label class="block font-semibold">Contact <input id="contact" class="mt-1 block w-full rounded border-gray-200" /></label></div>
+      <div><label class="block font-semibold">Email <input id="email" type="email" class="mt-1 block w-full rounded border-gray-200" /></label></div>
+      <div><label class="block font-semibold">Image URL <input id="image_url" placeholder="https://..." class="mt-1 block w-full rounded border-gray-200" /></label></div>
+      <div><label class="block font-semibold">Bio <textarea id="bio" class="mt-1 block w-full rounded border-gray-200"></textarea></label></div>
+      <div class="flex gap-3"><button class="bg-blue-600 text-white px-4 py-2 rounded">Save</button><a class="px-4 py-2 rounded border" href="profile_listings.html">Cancel</a></div>
+    </form>
+  </main>
+
+  <footer class="border-t mt-12 py-6">
+    <div class="max-w-5xl mx-auto px-4 text-gray-600 text-sm">© <span id="year4"></span> Local Youth</div>
+  </footer>
+
+  <script src="scripts/app.js"></script>
+  <script>document.getElementById('year4').textContent=new Date().getFullYear();</script>
+</body>
+</html>
